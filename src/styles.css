@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2-variations");
+}
+
+/* One bright colour per discipline. Text on all of them is "ink", which keeps WCAG AA contrast. */
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-ink: #1c1030;
+  --color-cream: #fff7e8;
+  --color-sun: #ffd23f;
+  --color-dance: #ff5fa2;
+  --color-dance-soft: #ffe0ee;
+  --color-strength: #ff8a24;
+  --color-strength-soft: #ffe6cf;
+  --color-swim: #2ec8ea;
+  --color-swim-soft: #d4f5fc;
+  --color-pilates: #a98bff;
+  --color-pilates-soft: #ece5ff;
+  --color-lime: #b8f04a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(60% 80% at 10% 10%, var(--color-sun) 0%, transparent 60%),
+    radial-gradient(50% 70% at 90% 20%, var(--color-pilates) 0%, transparent 60%),
+    radial-gradient(60% 80% at 60% 100%, var(--color-swim) 0%, transparent 60%),
+    var(--color-dance);
+}
+
+.sticker {
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wiggle:hover {
+    transform: rotate(-2deg) scale(1.02);
+  }
+  .wiggle {
+    transition: transform 0.2s ease;
+  }
+}
