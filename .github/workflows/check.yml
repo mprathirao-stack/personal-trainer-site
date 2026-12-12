@@ -1,0 +1,30 @@
+# Runs on every push and pull request: types, lint, build, unit and site tests, browser and
+# accessibility tests on desktop and mobile, then Lighthouse on every page.
+name: check
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Check (types, lint, build, tests)
+        run: bun run check
+      - name: Browser for the end-to-end tests
+        run: bun x playwright install --with-deps chromium
+      - name: End-to-end and accessibility tests
+        run: bun run test:e2e
+      - name: Lighthouse on every page
+        run: CHROME_PATH="$(which google-chrome)" bun run lighthouse
