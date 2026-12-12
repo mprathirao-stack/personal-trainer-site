@@ -24,7 +24,7 @@ More detail in [docs/decisions.md](docs/decisions.md).
 
 ## Results
 
-- **Lighthouse 100 / 100 / 100 / 100** (performance, accessibility, best practices, SEO) on all 8 pages, using the mobile test. CI fails if any page drops below 95 for performance or 100 for the others.
+- **Lighthouse 100 / 100 / 100 / 100** (performance, accessibility, best practices, SEO) on all 8 pages, using the mobile test. CI fails if any page drops below 95 for performance or 100 for the others (each page gets up to three runs, because performance scores on shared CI machines are noisy).
 - **No accessibility violations** found by axe on any page, at desktop and phone sizes.
 - **Each page is one HTML request** plus a font and lazy-loaded images; the whole stylesheet is 20 KB.
 
