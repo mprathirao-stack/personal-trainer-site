@@ -1,0 +1,30 @@
+{
+  "name": "personal-trainer-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "dev": "bun scripts/build.ts && bun scripts/serve.ts",
+    "test": "bun test src",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src scripts e2e",
+    "check": "bun run typecheck && bun run lint && bun run build && bun run test",
+    "lighthouse": "bun scripts/lighthouse.ts",
+    "deploy": "bun run build && cf deploy dist"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/bun": "latest",
+    "cf": "^1.1.0",
+    "oxlint": "^1.97.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  },
+  "description": "A colourful, fast website for a fictional personal trainer: dance, weight lifting, swimming and Pilates, with class prices and packages.",
+  "license": "MIT"
+}
