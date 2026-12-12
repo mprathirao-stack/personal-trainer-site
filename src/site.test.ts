@@ -93,3 +93,11 @@ describe("files for search engines and AI assistants", () => {
     }
   });
 });
+
+describe("Cloudflare settings", () => {
+  test("unknown addresses get the 404 page, not an empty response", async () => {
+    const config = (await import("../cloudflare.config.ts")).default;
+    expect(config.worker.assets.notFoundHandling).toBe("404-page");
+    expect(existsSync("dist/404.html")).toBe(true);
+  });
+});
